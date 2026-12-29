@@ -1068,6 +1068,44 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #gameDialog.is-immersive #gamePlayShell[data-run-state="ended"] .runner-options{grid-row:3;grid-column:2;justify-content:flex-start}
 }
 </style>
+<style id="game-compact-hud">
+/* Readable HUD at any canvas scale. No badge grows with the canvas and no badge intercepts taps. */
+#gameDialog .game-bonus-badge{--bonus-color:#e7bb78;position:absolute;z-index:1;right:9px;top:8px;box-sizing:border-box;min-width:108px;padding:4px 7px 5px;border:1px solid #c9a77688;border-radius:5px;background:#231c19e8;color:var(--bonus-color);font:400 10px/1.2 Audiowide,sans-serif;pointer-events:none}
+#gameDialog .game-bonus-badge[data-kind="solar"]{--bonus-color:#f4cf67;border-color:#c4a03e99}
+#gameDialog .game-bonus-badge[hidden]{display:none!important}
+#gameDialog .game-bonus-row{display:flex;align-items:center;justify-content:space-between;gap:7px;white-space:nowrap}
+#gameDialog #gameBonusTime{font-size:10px;font-variant-numeric:tabular-nums;color:#f8e6c6}
+#gameDialog .game-bonus-track{height:3px;margin-top:4px;border-radius:2px;overflow:hidden;background:#564539}
+#gameDialog #gameBonusProgress{display:block;width:100%;height:100%;background:var(--bonus-color);transform-origin:left center;border-radius:2px}
+@media (max-width:900px),(pointer:coarse){
+ #gameDialog:not(.is-immersive) .dialogcontent{padding:7px}
+ #gameDialog:not(.is-immersive) .game-instructions{margin:0 0 5px;font-size:11px;line-height:1.35}
+ #gameDialog:not(.is-immersive) .gamescore{gap:4px;margin:0 0 4px}
+ #gameDialog:not(.is-immersive) .gamescore>div{padding:3px 6px}
+ #gameDialog:not(.is-immersive) .gamebuttons{margin-top:4px;gap:4px}
+ #gameDialog.is-immersive .dialogcontent{padding:0 0 2px}
+ #gameDialog.is-immersive .game-stage .gamecanvas{border:0;border-radius:0}
+ #gameDialog.is-immersive #gameImmersiveFrame{position:relative}
+ #gameDialog.is-immersive[data-run-state="running"] .dialogcontent{padding:0}
+ #gameDialog.is-immersive[data-run-state="running"] .dlghead{position:absolute;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);left:auto;z-index:4;min-height:44px;background:transparent;padding:0 3px;border:0}
+ #gameDialog.is-immersive[data-run-state="running"] .dlghead>.game-title{display:none}
+ #gameDialog.is-immersive[data-run-state="running"] .game-header-actions{gap:0}
+ #gameDialog.is-immersive[data-run-state="running"] .game-header-actions button{background:transparent;color:#f8e6c6;position:relative;isolation:isolate;border:0}
+ #gameDialog.is-immersive[data-run-state="running"] .game-header-actions button::before{content:"";position:absolute;z-index:-1;inset:5px;border-radius:7px;background:#211a15d9;border:1px solid #e3c69d44}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore{position:absolute;z-index:3;top:calc(var(--game-stage-top,0px) + 6px);left:calc(var(--game-stage-left,0px) + 6px);display:flex;justify-content:flex-start;align-items:center;gap:5px;width:auto;max-width:calc(100% - 142px);padding:3px 6px;border-radius:5px;background:#211a15d9;margin:0;pointer-events:none}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore>div{flex:0 0 auto;gap:3px;padding:2px 3px;flex-direction:column;justify-content:center;text-align:center;line-height:1}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore span{font-size:9px}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{font-size:13px;line-height:1}
+ #gameDialog.is-immersive[data-run-state="running"] .game-bonus-badge{top:48px;right:7px}
+}
+@media (orientation:portrait) and (max-width:900px){
+ #gameDialog .game-bonus-badge{min-width:88px;padding:3px 5px 4px;font-size:9.5px}
+ #gameDialog #gameBonusTime{font-size:9.5px}
+ #gameDialog .game-bonus-track{height:2px;margin-top:3px}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore{max-width:none}
+ #gameDialog.is-immersive[data-run-state="running"] .game-bonus-badge{top:7px}
+}
+</style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
 // Shared human typing rhythm. Bursts, short hesitations, punctuation and reading pauses.
@@ -1216,7 +1254,7 @@ function createTypingPlan(text,mistakes=[],emphasisEnds=new Set(),random=Math.ra
 <div class="layout"><main class="main" id="main"><div id="homeNavigation"><div class="tiny">Les stories</div><div class="storystrip" id="stories" aria-label="Stories des contributeurs"></div><nav class="tabs" id="tabs" aria-label="Questions"></nav></div><section id="feed"></section></main><aside class="aside"><div class="asidecard"><div class="tiny">Équipe ENiM · 2027</div><h2>Selfies d’égyptologues</h2><p class="muted">Trois questions. Neuf égyptologues. Des regards singuliers sur le métier, ses héritages et l’au-delà.</p><button class="cta" id="about">À propos de la publication</button><p><button class="cta" data-nav="add"><span id="asideCreateGlyph" aria-hidden="true"></span> Créer mon selfie</button></p></div><div class="asidecard"><div class="tiny">Interlude ludique</div><h2 class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</h2><p class="muted">Saute par-dessus les momies de chats et partage ton score.</p><button class="cta gamecta" data-game>▶ Jouer</button></div><div class="credits">Conception : St. Pasquali, E. Poiati Filho<br>Université de Montpellier Paul-Valéry<br>Master égyptologie · UMR 5140 ASM</div></aside></div>
 <nav class="nav" aria-label="Navigation principale"><div class="navin" id="nav"></div><footer class="site-legal-footer"><span>© 2027 · Équipe ENiM (UMR 5140 ASM)</span><button class="legal-access" data-legal>Mentions légales et crédits</button></footer></nav>
 <dialog class="dialog" id="storyDialog"><div class="dlghead"><div class="posthead" style="margin:0" id="storyHead"></div><button class="close" data-close aria-label="Fermer">×</button></div><div class="dialogcontent"><div class="storyprogress" id="progress"></div><div class="tiny" id="storyQuestion"></div><div class="storybody" id="storyBody"></div></div><div class="storycontrols"><button class="cta" id="prev">← Précédent</button><span class="muted" id="storyCount"></span><button class="cta" id="next">Suivant →</button></div></dialog>
-<dialog class="dialog game-dialog" id="gameDialog"><div id="gameImmersiveFrame"><div class="dlghead"><strong class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</strong><div class="game-header-actions"><button type="button" class="game-icon-button" id="gameImmersivePause" aria-label="Mettre en pause" title="Pause" hidden><span aria-hidden="true">Ⅱ</span></button><button type="button" class="game-icon-button" id="gameExpand" aria-label="Mode plein écran" title="Mode plein écran" aria-pressed="false" hidden><svg class="expand-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="collapse-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button><button class="close" data-close aria-label="Fermer le jeu">×</button></div></div><div class="dialogcontent"><div id="gameIntro" class="game-intro" hidden><div class="game-intro-copy"><p id="gameIntroQuote" class="game-intro-quote" aria-live="polite"></p><p id="gameIntroSource" class="game-intro-source"></p><div class="game-intro-actions"><button id="gameIntroEnter" class="cta game-intro-enter" type="button">Jouer</button></div></div></div><div id="gamePlayShell"><p class="game-rotate-hint" hidden>Tourne ton téléphone pour agrandir le terrain.</p><p class="game-instructions">Saute par-dessus les momies de chats avec <kbd>Esp.</kbd>, <kbd>↑</kbd> ou en touchant le terrain. Attrape la soucoupe OVéNI près du sommet d’un saut pour survoler les momies pendant 3 secondes. Attrape le bousier au sol pour te transformer en soleil.</p><div class="gamescore"><div><span>Score</span><strong id="score">0</strong></div><div><span>Momies</span><strong id="cleared">0</strong></div><div><span>Record</span><strong id="best">0</strong></div></div><div class="game-viewport"><div class="game-stage"><canvas id="game" class="gamecanvas" width="640" height="320" aria-label="Terrain de jeu Cat Mummy Run"></canvas><div id="gameScreenMenu" hidden role="group" aria-labelledby="gameMenuTitle">
+<dialog class="dialog game-dialog" id="gameDialog"><div id="gameImmersiveFrame"><div class="dlghead"><strong class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</strong><div class="game-header-actions"><button type="button" class="game-icon-button" id="gameImmersivePause" aria-label="Mettre en pause" title="Pause" hidden><span aria-hidden="true">Ⅱ</span></button><button type="button" class="game-icon-button" id="gameExpand" aria-label="Mode plein écran" title="Mode plein écran" aria-pressed="false" hidden><svg class="expand-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="collapse-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button><button class="close" data-close aria-label="Fermer le jeu">×</button></div></div><div class="dialogcontent"><div id="gameIntro" class="game-intro" hidden><div class="game-intro-copy"><p id="gameIntroQuote" class="game-intro-quote" aria-live="polite"></p><p id="gameIntroSource" class="game-intro-source"></p><div class="game-intro-actions"><button id="gameIntroEnter" class="cta game-intro-enter" type="button">Jouer</button></div></div></div><div id="gamePlayShell"><p class="game-rotate-hint" hidden>Tourne ton téléphone pour agrandir le terrain.</p><p class="game-instructions">Saute par-dessus les momies de chats avec <kbd>Esp.</kbd>, <kbd>↑</kbd> ou en touchant le terrain. Attrape la soucoupe OVéNI près du sommet d’un saut pour survoler les momies pendant 3 secondes. Attrape le bousier au sol pour te transformer en soleil.</p><div class="gamescore"><div><span>Score</span><strong id="score">0</strong></div><div><span>Momies</span><strong id="cleared">0</strong></div><div><span>Record</span><strong id="best">0</strong></div></div><div class="game-viewport"><div class="game-stage"><canvas id="game" class="gamecanvas" width="640" height="320" aria-label="Terrain de jeu Cat Mummy Run"></canvas><div id="gameBonusBadge" class="game-bonus-badge" hidden aria-hidden="true"><div class="game-bonus-row"><span id="gameBonusName"></span><span id="gameBonusTime"></span></div><div class="game-bonus-track"><span id="gameBonusProgress"></span></div></div><div id="gameScreenMenu" hidden role="group" aria-labelledby="gameMenuTitle">
  <h2 class="game-menu-title is-title" id="gameMenuTitle"><span id="gameMenuLogo" class="oveni-game-logo" aria-hidden="true"></span><span id="gameMenuTitleText">Cat Mummy Run</span></h2>
  <p class="game-menu-detail" id="gameMenuDetail" hidden></p>
  <div id="runnerChoice" class="game-menu-actions" role="group" aria-label="Choix obligatoire du personnage" hidden>
@@ -1729,6 +1767,7 @@ const faceReady=new Promise(resolve=>{face.onload=()=>resolve(face);face.onerror
 let gameLogoImage=null;
 const gameLogoReady=loadGlyph(GAME_LOGO).then(im=>{gameLogoImage=im;return im}).catch(()=>null);
 function resetBonus(){
+ $('#gameBonusBadge').hidden=true;
  clock=points=solar=grace=flightRemaining=flightElapsed=flightStartY=0;vy=0;playerX=RUNNER_BASE_X;
  items=[];nextItem=2.2;nextScarab=10;ufoReturn=0;departureStart=null;departureAge=0;returningFrom=RUNNER_BASE_X;
  mummyBag=[];previousMummy=null;shownScore=null;
@@ -1850,13 +1889,13 @@ function drawSaucer(g,cx,cy,dir,carrying=false,pose=null){
 }
 
 function drawBonusTimer(g,label,remaining,duration){
- if(remaining<=0)return;
- const x=W-170,yy=12,w=152;
- g.save();g.fillStyle='rgba(35,28,25,.86)';g.beginPath();g.moveTo(x+8,yy);g.lineTo(x+w-8,yy);g.quadraticCurveTo(x+w,yy,x+w,yy+8);g.lineTo(x+w,yy+34);g.quadraticCurveTo(x+w,yy+42,x+w-8,yy+42);g.lineTo(x+8,yy+42);g.quadraticCurveTo(x,yy+42,x,yy+34);g.lineTo(x,yy+8);g.quadraticCurveTo(x,yy,x+8,yy);g.closePath();g.fill();
- g.fillStyle='#f6dcb1';g.font=gameFont(13);g.textAlign='left';g.textBaseline='top';g.fillText(label,x+9,yy+7,w-54);
- g.font=gameFont(14);g.textAlign='right';g.fillText(Math.ceil(remaining)+' s',x+w-9,yy+6);
- g.fillStyle='#554539';g.fillRect(x+9,yy+28,w-18,5);g.fillStyle='#e7b76c';g.fillRect(x+9,yy+28,(w-18)*Math.max(0,Math.min(1,remaining/duration)),5);
- g.restore();
+ const badge=$('#gameBonusBadge'),name=$('#gameBonusName'),time=$('#gameBonusTime'),bar=$('#gameBonusProgress');
+ if(remaining<=0){badge.hidden=true;return}
+ badge.dataset.kind=label==='Khépri'?'solar':'flight';
+ if(name.textContent!==label)name.textContent=label;
+ const seconds=Math.ceil(remaining)+' s';if(time.textContent!==seconds)time.textContent=seconds;
+ bar.style.transform='scaleX('+Math.max(0,Math.min(1,remaining/duration))+')';
+ badge.hidden=false;
 }
 function circle(g,x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
 const gamePhotos={};
@@ -2072,7 +2111,7 @@ function solarHero(g){
  g.restore();
 }
 
-function draw(){ctx.setTransform(layerScale,0,0,layerScale,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';landscape(ctx,distance);if(!artReady)return;obstacles.forEach(o=>{if(o.x<=W+4&&o.x+o.w>=-5)mummy(ctx,o.x,ground,o.h,o.id,o.w)});items.forEach(o=>{if(o.x>W+62||o.x<-62)return;if(o.kind===0){beetle(ctx,o.x-32,ground-8,clock);ball(ctx,o.x,ground-17,17,clock,null)}else drawSaucer(ctx,o.x,UFO_APPROACH_Y,-1)});const exit=departurePose();if(exit)drawSaucer(ctx,exit.cx,exit.cy,exit.dir,false,exit);if(solar>0)solarHero(ctx);else{if(flightRemaining>0){const pose=flightPose(flightElapsed);drawSaucer(ctx,pose.cx,pose.cy,pose.dir,true,pose)}runner(ctx,playerX,ground,y,running?distance/17:0)}if(solar>0)drawBonusTimer(ctx,'KHÉPRI',solar,KHEPRI_DURATION);else if(flightRemaining>0)drawBonusTimer(ctx,'VOL BONUS',flightRemaining,FLIGHT_DURATION)}
+function draw(){ctx.setTransform(layerScale,0,0,layerScale,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';landscape(ctx,distance);if(!artReady){$('#gameBonusBadge').hidden=true;return}obstacles.forEach(o=>{if(o.x<=W+4&&o.x+o.w>=-5)mummy(ctx,o.x,ground,o.h,o.id,o.w)});items.forEach(o=>{if(o.x>W+62||o.x<-62)return;if(o.kind===0){beetle(ctx,o.x-32,ground-8,clock);ball(ctx,o.x,ground-17,17,clock,null)}else drawSaucer(ctx,o.x,UFO_APPROACH_Y,-1)});const exit=departurePose();if(exit)drawSaucer(ctx,exit.cx,exit.cy,exit.dir,false,exit);if(solar>0)solarHero(ctx);else{if(flightRemaining>0){const pose=flightPose(flightElapsed);drawSaucer(ctx,pose.cx,pose.cy,pose.dir,true,pose)}runner(ctx,playerX,ground,y,running?distance/17:0)}if(solar>0)drawBonusTimer(ctx,'Khépri',solar,KHEPRI_DURATION);else if(flightRemaining>0)drawBonusTimer(ctx,'OVéNI',flightRemaining,FLIGHT_DURATION);else $('#gameBonusBadge').hidden=true}
 function activate(k,source=null){
  if(k===0){
    solar=KHEPRI_DURATION;flightRemaining=0;y=vy=0;
@@ -2081,7 +2120,7 @@ function activate(k,source=null){
  }else{
    departureStart=null;departureAge=0;solar=0;flightRemaining=FLIGHT_DURATION;flightElapsed=0;flightStartY=y;ufoReturn=0;
    flightOriginX=playerX;flightCatchX=Math.max(playerX+34, source?.x ?? playerX+54);
-   $('#gameStatus').textContent='Bonus OVéNI ! Trois secondes de vol.';
+   $('#gameStatus').textContent='OVéNI ! Trois secondes de vol.';
  }
 }
 
@@ -2186,6 +2225,7 @@ function immersiveActive(){return immersiveDialog.classList.contains('is-immersi
 function updateImmersiveControls(){
  const state=running?'running':paused?'paused':ended?'ended':runnerChosen?'ready':'choosing';
  $('#gamePlayShell').dataset.runState=state;
+ immersiveDialog.dataset.runState=state;
  $('#gameImmersivePause').hidden=!immersiveActive()||!running||!$('#gameIntro').hidden;
  immersiveDialog.querySelector('.game-rotate-hint').hidden=!immersiveActive()||running;
  scheduleImmersiveFit();
@@ -2200,6 +2240,9 @@ function fitImmersiveViewport(){
  const w=Math.floor(Math.min(immersiveViewport.clientWidth,immersiveViewport.clientHeight*2));
  if(w>0){
   immersiveDialog.style.setProperty('--game-stage-width',w+'px');
+  const stage=immersiveViewport.querySelector('.game-stage').getBoundingClientRect(),frame=immersiveFrame.getBoundingClientRect();
+  immersiveDialog.style.setProperty('--game-stage-left',Math.round(stage.left-frame.left)+'px');
+  immersiveDialog.style.setProperty('--game-stage-top',Math.round(stage.top-frame.top)+'px');
   configureGameCanvas();draw();
  }
 }
@@ -2217,7 +2260,7 @@ function leaveImmersive(){
  if(!immersiveActive())return;
  releaseNativeGameFullscreen();
  immersiveDialog.classList.remove('is-immersive');
- for(const k of ['--game-vw','--game-vh','--game-vx','--game-vy','--game-stage-width'])immersiveDialog.style.removeProperty(k);
+ for(const k of ['--game-vw','--game-vh','--game-vx','--game-vy','--game-stage-width','--game-stage-left','--game-stage-top'])immersiveDialog.style.removeProperty(k);
  expandGame.setAttribute('aria-pressed','false');
  expandGame.setAttribute('aria-label','Mode plein écran');expandGame.title='Mode plein écran';
  updateImmersiveControls();
