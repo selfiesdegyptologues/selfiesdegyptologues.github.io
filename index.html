@@ -1132,35 +1132,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 <style id="game-discreet-controls">
-:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice),
-#gameDialog.is-immersive #gamePlayShell[data-run-state="ended"] #scoreCardButton{
- background:#211a1570;color:#f8e6c6;border:1px solid #c9a77644;border-radius:5px;
- box-shadow:none;font-weight:400;text-decoration:none;
- transition:background .15s,border-color .15s,color .15s;min-height:44px;
+/* Only the in-game controls named by the editorial team. Other action buttons keep their original design. */
+#gameDialog .game-header-actions :is(#gameImmersivePause,.close){
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+ min-width:44px;min-height:44px;width:44px;height:44px;padding:0;margin:0;
+ background:transparent;color:#f8e6c6;border:0;box-shadow:none;font-size:17px;
 }
-#gameDialog button#gameIntroEnter.cta,#gameDialog button#startGame.cta,#runnerPortraitDialog button#portraitUse.cta,
-#scoreDialog a#scoreDownload.cta,#scoreDialog button#scoreSocialNative.cta,
-#gameDialog.is-immersive #gamePlayShell[data-run-state="ended"] #scoreCardButton{
- color:#d5ebbf;background:#1a221a88;border-color:#a1bb884f;
+#gameDialog .game-header-actions :is(#gameImmersivePause,.close)::before,
+#gameDialog.is-immersive[data-run-state="running"] .game-header-actions :is(#gameImmersivePause,.close)::before{
+ content:"";position:absolute;z-index:-1;inset:10px 6px;border:0;border-radius:4px;background:#211a1570;
 }
-:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice):not(:disabled):hover,
-:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice):focus-visible{
- background:#4a392877;border-color:#e3c69d99;color:#fff4df;
+#gameDialog .game-header-actions :is(#gameImmersivePause,.close):hover::before,
+#gameDialog.is-immersive[data-run-state="running"] .game-header-actions :is(#gameImmersivePause,.close):hover::before{
+ background:#211a15b0;
 }
-:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,button.socialchoice)[aria-pressed="true"]{
- background:#4a392888;border-color:#e3c69d99;color:#fff4df;
+#gameDialog .game-header-actions :is(#gameImmersivePause,.close):focus-visible{outline:2px solid #e3c69d;outline-offset:-3px}
+#gameDialog #pauseGame.cta,
+#gameDialog #pauseGame.cta:not(:disabled):hover{
+ background:#211a1570;color:#f8e6c6;border:0;border-radius:4px;box-shadow:none;
 }
-:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) button.cta:disabled{opacity:.42;box-shadow:none}
-:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice):focus-visible{
- outline:2px solid #e3c69d;outline-offset:2px;
+#gameDialog #pauseGame.cta:not(:disabled):hover{background:#211a15b0}
+#gameDialog #pauseGame.cta:focus-visible{outline:2px solid #e3c69d;outline-offset:2px}
+#gameDialog .game-bonus-badge,#gameDialog .game-bonus-badge[data-kind="solar"]{
+ box-sizing:border-box;width:88px;min-width:88px;height:24px;
+ padding:3px 5px 2px;border:0;border-radius:4px;background:#211a1570;
+ font:400 10px/11px Audiowide,sans-serif;
 }
-#gameDialog #gameScreenMenu .game-menu-action{min-height:44px;color:#f8e6c6}
-#gameDialog #gameScreenMenu .game-menu-action::before{inset:5px 0;border-color:#c9a77655;background:#211a154f}
-#gameDialog #gameScreenMenu .game-menu-action:hover::before,#gameDialog #gameScreenMenu .game-menu-action:focus-visible::before{background:#e4c69c20;border-color:#c9a776aa}
-#gameDialog #gameScreenMenu .game-menu-action:active::before{background:#e4c69c30}
-#gameDialog.is-immersive #gameScreenMenu .game-menu-action{min-height:44px}
-#gameDialog :is(.game-icon-button,.close),#runnerPortraitDialog .close,#scoreDialog .close{color:#e3c69d;background:transparent;border-color:transparent;box-shadow:none}
-#gameDialog :is(.game-icon-button,.close):hover,#runnerPortraitDialog .close:hover,#scoreDialog .close:hover{background:#e3c69d18}
+#gameDialog .game-bonus-row{gap:4px;line-height:11px}
+#gameDialog #gameBonusTime{font-size:10px;line-height:11px}
+#gameDialog .game-bonus-track{height:2px;margin-top:3px;background:#c9a77644}
 </style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
