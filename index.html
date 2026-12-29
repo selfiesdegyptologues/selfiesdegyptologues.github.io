@@ -1131,6 +1131,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:11px;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
 }
 </style>
+<style id="game-desktop-stable-score">
+/* Audiowide has proportional digits; give each a fixed visual cell without substituting its typeface. */
+#gameDialog .gamescore strong :is(.game-score-digit,.game-score-separator){font-weight:inherit}
+@media (hover:hover) and (pointer:fine){
+ #gameDialog .gamescore strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+ #gameDialog .gamescore strong .game-score-digit{display:inline-block;width:.95em;text-align:center}
+ #gameDialog .gamescore strong .game-score-separator{display:inline-block;width:.26em;text-align:center}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:600px){
+ #gameDialog .gamescore,#gameDialog.is-immersive .gamescore{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+ }
+ #gameDialog .gamescore>div,#gameDialog.is-immersive .gamescore>div{
+  box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-items:center;min-width:0;min-height:28px;gap:4px;
+ }
+ #gameDialog .gamescore strong,#gameDialog.is-immersive .gamescore strong{
+  display:block;min-width:0;width:100%;margin:0;text-align:right;white-space:nowrap;overflow:hidden;
+ }
+}
+/* Leave the existing mobile landscape HUD and its sizing intact. */
+</style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
 // Shared human typing rhythm. Bursts, short hesitations, punctuation and reading pauses.
@@ -1843,8 +1866,19 @@ function runGameIntro(){
  quote.innerHTML=introMarkup('');
  introTimer=setTimeout(step,400);
 }
+function setScoreNumber(id,value){
+ const node=$('#'+id),formatted=fmt(value);
+ if(node.textContent===formatted&&node.firstElementChild)return;
+ const fragment=document.createDocumentFragment();
+ for(const char of formatted){
+  const digit=document.createElement('b');
+  digit.className=/[0-9]/.test(char)?'game-score-digit':'game-score-separator';
+  digit.textContent=char;fragment.appendChild(digit);
+ }
+ node.replaceChildren(fragment);
+}
 function scores(){
- $('#score').textContent=fmt(score);$('#best').textContent=fmt(record);$('#cleared').textContent=fmt(cleared);
+ setScoreNumber('score',score);setScoreNumber('best',record);setScoreNumber('cleared',cleared);
 }
 function rect(g,x,y,w,h,color){g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),w,h)}
 function poly(g,pts,c){g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
