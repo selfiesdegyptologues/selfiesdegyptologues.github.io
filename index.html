@@ -1107,20 +1107,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 <style id="game-stable-landscape-hud">
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (hover:none){#gameDialog #gameExpand{display:none!important}}
 @media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:900px){
  #gameDialog.is-immersive[data-run-state="running"] .gamescore{
   position:absolute;z-index:3;top:auto;bottom:calc(var(--game-stage-bottom,0px) + 5px);left:calc(var(--game-stage-left,0px) + 5px);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;
-  box-sizing:border-box;width:min(198px,calc(var(--game-stage-width,100%) - 10px));max-width:none;
-  height:30px;margin:0;padding:2px 4px;overflow:hidden;border:1px solid #e3c69d44;border-radius:6px;background:#211a15d9;
+  box-sizing:border-box;width:min(168px,calc(var(--game-stage-width,100%) - 10px));max-width:none;
+  height:24px;margin:0;padding:1px 3px;overflow:hidden;border:0;border-radius:4px;background:#211a1570;pointer-events:none;
   contain:layout paint;
  }
  #gameDialog.is-immersive[data-run-state="running"] .gamescore>div{
-  min-width:0;width:100%;height:24px;display:grid;grid-template-rows:9px 13px;align-content:center;justify-items:center;gap:1px;padding:0 3px;box-sizing:border-box;border-radius:0;background:transparent;
+  min-width:0;width:100%;height:22px;display:grid;grid-template-rows:9px 11px;align-content:center;justify-items:center;gap:0;padding:0 2px;box-sizing:border-box;border-radius:0;background:transparent;
  }
- #gameDialog.is-immersive[data-run-state="running"] .gamescore>div+div{border-left:1px solid #c9a77644}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore>div+div{border-left:1px solid #c9a77622}
  #gameDialog.is-immersive[data-run-state="running"] .gamescore span{display:block;width:100%;text-align:center;line-height:9px;font-size:8px;white-space:nowrap;overflow:hidden}
- #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:13px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:11px;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
 }
 </style>
 </head>
@@ -1810,7 +1811,7 @@ function introMarkup(raw,done=false){
  out+=esc(raw.slice(pos));
  return out.replace('piégée. La','piégée.<br><br>La')+(done?'':'<span class="game-intro-cursor">▌</span>');
 }
-function showGameplay(){clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false;$('#gameExpand').hidden=false;renderGameMenu();configureGameCanvas();draw();syncGameOrientation();scheduleImmersiveFit()}
+function showGameplay(){clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false;$('#gameExpand').hidden=gameTouchDevice()&&!gameLandscapeQuery.matches;renderGameMenu();configureGameCanvas();draw();syncGameOrientation();scheduleImmersiveFit()}
 function hideGameplay(){const shell=$('#gamePlayShell');if(shell)shell.hidden=true;$('#gameScreenMenu').hidden=true;$('#gameExpand').hidden=true;$('#gameImmersivePause').hidden=true}
 function runGameIntro(){
  const intro=$('#gameIntro'),shell=$('#gamePlayShell'),quote=$('#gameIntroQuote'),source=$('#gameIntroSource'),enter=$('#gameIntroEnter');
@@ -2244,11 +2245,12 @@ function gameTouchDevice(){
  return matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches);
 }
 function syncGameOrientation(){
- if(!gameTouchDevice())return;
- const landscape=gameLandscapeQuery.matches;
+ const touch=gameTouchDevice(),landscape=gameLandscapeQuery.matches;
+ expandGame.hidden=!immersiveDialog.open||!$('#gameIntro').hidden||$('#gamePlayShell').hidden||(touch&&!landscape);
+ if(!touch)return;
  if(!landscape){
   landscapeOptOut=false;
-  if(autoGameImmersive&&immersiveActive())leaveImmersive();
+  if(immersiveActive())leaveImmersive();
   autoGameImmersive=false;
   return;
  }
@@ -2312,7 +2314,7 @@ function leaveImmersive(){
  if(immersiveDialog.open&&!$('#gamePlayShell').hidden)requestAnimationFrame(()=>{configureGameCanvas();draw()});
 }
 function enterImmersive(automatic=false){
- if(!immersiveDialog.open||!$('#gameIntro').hidden||immersiveActive())return;
+ if(!immersiveDialog.open||!$('#gameIntro').hidden||immersiveActive()||(gameTouchDevice()&&!gameLandscapeQuery.matches))return;
  autoGameImmersive=automatic;
  if(!automatic)landscapeOptOut=false;
  immersiveDialog.classList.add('is-immersive');
