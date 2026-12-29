@@ -1131,37 +1131,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:11px;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
 }
 </style>
-<style id="game-discreet-controls">
-/* Only the in-game controls named by the editorial team. Other action buttons keep their original design. */
-#gameDialog .game-header-actions :is(#gameImmersivePause,.close){
- position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
- min-width:44px;min-height:44px;width:44px;height:44px;padding:0;margin:0;
- background:transparent;color:#f8e6c6;border:0;box-shadow:none;font-size:17px;
-}
-#gameDialog .game-header-actions :is(#gameImmersivePause,.close)::before,
-#gameDialog.is-immersive[data-run-state="running"] .game-header-actions :is(#gameImmersivePause,.close)::before{
- content:"";position:absolute;z-index:-1;inset:10px 6px;border:0;border-radius:4px;background:#211a1570;
-}
-#gameDialog .game-header-actions :is(#gameImmersivePause,.close):hover::before,
-#gameDialog.is-immersive[data-run-state="running"] .game-header-actions :is(#gameImmersivePause,.close):hover::before{
- background:#211a15b0;
-}
-#gameDialog .game-header-actions :is(#gameImmersivePause,.close):focus-visible{outline:2px solid #e3c69d;outline-offset:-3px}
-#gameDialog #pauseGame.cta,
-#gameDialog #pauseGame.cta:not(:disabled):hover{
- background:#211a1570;color:#f8e6c6;border:0;border-radius:4px;box-shadow:none;
-}
-#gameDialog #pauseGame.cta:not(:disabled):hover{background:#211a15b0}
-#gameDialog #pauseGame.cta:focus-visible{outline:2px solid #e3c69d;outline-offset:2px}
-#gameDialog .game-bonus-badge,#gameDialog .game-bonus-badge[data-kind="solar"]{
- box-sizing:border-box;width:88px;min-width:88px;height:24px;
- padding:3px 5px 2px;border:0;border-radius:4px;background:#211a1570;
- font:400 10px/11px Audiowide,sans-serif;
-}
-#gameDialog .game-bonus-row{gap:4px;line-height:11px}
-#gameDialog #gameBonusTime{font-size:10px;line-height:11px}
-#gameDialog .game-bonus-track{height:2px;margin-top:3px;background:#c9a77644}
-</style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
 // Shared human typing rhythm. Bursts, short hesitations, punctuation and reading pauses.
@@ -1426,7 +1395,7 @@ function updateStory(){let s=slides[slideIndex];$('#storyHead').innerHTML=avatar
 function step(d){if(slideIndex+d>=0&&slideIndex+d<slides.length){slideIndex+=d;updateStory()}}$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 function info(title,body){$('#infoTitle').textContent=title;$('#infoBody').innerHTML=body;$('#infoDialog').showModal()}
 function about(){info('Épigraphe',`<div class="epigraph">${D.epigraph}</div>`)}function go(k){if(k==='add'){openCreator();return}mode=k;render();$('#stories').scrollLeft=0;window.scrollTo(0,0);if(k==='search')$('#query').focus()}
-$('#brand').onclick=()=>go('home');$('#topfav').onclick=()=>go('like');$('#about').onclick=about;document.addEventListener('input',e=>{if(e.target.id==='query'){term=e.target.value;searchRender()}});document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-back-to-top')){window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}if(b.hasAttribute('data-close')){b.closest('dialog').close();return}if(b.dataset.nav){go(b.dataset.nav);return}if(b.dataset.q!==undefined){selected=+b.dataset.q;go('home');return}if(b.dataset.story){showStory(b.dataset.story);return}if(b.dataset.read){let a=all.find(x=>x.id===b.dataset.read),was=expandedPosts.has(a.id),top=window.scrollY;was?expandedPosts.delete(a.id):expandedPosts.add(a.id);$('#body-'+a.id).innerHTML=was?a.parts[0]:fullAnswer(a);b.textContent=was?'Lire la suite ↓':'Réduire ↑';b.setAttribute('aria-expanded',String(!was));if(was){b.scrollIntoView({block:'nearest'});}else{window.scrollTo(0,top);}return}if(b.dataset.like){let id=b.dataset.like;likes.has(id)?likes.delete(id):likes.add(id);save('likes',[...likes]);if(mode==='like')render();else{b.classList.toggle('liked',likes.has(id));b.setAttribute('aria-pressed',String(likes.has(id)));b.setAttribute('aria-label',likes.has(id)?'Retirer des favoris':'J’aime');b.querySelector('span').textContent=likes.has(id)?'Aimé':'J’aime'}return}if(b.hasAttribute('data-legal')){if($('#infoDialog').open)$('#infoDialog').close();$('#legalDialog').showModal();return}if(b.hasAttribute('data-info'))about();if(b.hasAttribute('data-game'))openGame()});
+$('#brand').onclick=()=>go('home');$('#topfav').onclick=()=>go('like');$('#about').onclick=about;document.addEventListener('input',e=>{if(e.target.id==='query'){term=e.target.value;searchRender()}});document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-back-to-top')){window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}if(b.hasAttribute('data-close')){const dialog=b.closest('dialog');if(dialog?.id==='gameDialog'&&immersiveActive()){userExitImmersive();return}dialog?.close();return}if(b.dataset.nav){go(b.dataset.nav);return}if(b.dataset.q!==undefined){selected=+b.dataset.q;go('home');return}if(b.dataset.story){showStory(b.dataset.story);return}if(b.dataset.read){let a=all.find(x=>x.id===b.dataset.read),was=expandedPosts.has(a.id),top=window.scrollY;was?expandedPosts.delete(a.id):expandedPosts.add(a.id);$('#body-'+a.id).innerHTML=was?a.parts[0]:fullAnswer(a);b.textContent=was?'Lire la suite ↓':'Réduire ↑';b.setAttribute('aria-expanded',String(!was));if(was){b.scrollIntoView({block:'nearest'});}else{window.scrollTo(0,top);}return}if(b.dataset.like){let id=b.dataset.like;likes.has(id)?likes.delete(id):likes.add(id);save('likes',[...likes]);if(mode==='like')render();else{b.classList.toggle('liked',likes.has(id));b.setAttribute('aria-pressed',String(likes.has(id)));b.setAttribute('aria-label',likes.has(id)?'Retirer des favoris':'J’aime');b.querySelector('span').textContent=likes.has(id)?'Aimé':'J’aime'}return}if(b.hasAttribute('data-legal')){if($('#infoDialog').open)$('#infoDialog').close();$('#legalDialog').showModal();return}if(b.hasAttribute('data-info'))about();if(b.hasAttribute('data-game'))openGame()});
 // Generator: no upload, no storage, no mutation of the original corpus.
 const creator=$('#creatorDialog');
 const formats={post:{w:1080,h:1350,label:'Publication · 1080 × 1350'},story:{w:1080,h:1920,label:'Story · 1080 × 1920'},print:{w:1843,h:3780,label:'Impression · 78 × 160 mm · 600 dpi'}};
@@ -2342,6 +2311,9 @@ function userExitImmersive(){
 }
 function immersiveActive(){return immersiveDialog.classList.contains('is-immersive')}
 function updateImmersiveControls(){
+ const closeButton=immersiveDialog.querySelector('.game-header-actions .close');
+ closeButton.setAttribute('aria-label',immersiveActive()?'Quitter le plein écran':'Fermer le jeu');
+ closeButton.title=immersiveActive()?'Quitter le plein écran':'Fermer le jeu';
  const state=running?'running':paused?'paused':ended?'ended':runnerChosen?'ready':'choosing';
  $('#gamePlayShell').dataset.runState=state;
  immersiveDialog.dataset.runState=state;
