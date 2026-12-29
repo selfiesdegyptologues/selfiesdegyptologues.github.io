@@ -1109,18 +1109,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <style id="game-stable-landscape-hud">
 @media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:900px){
  #gameDialog.is-immersive[data-run-state="running"] .gamescore{
-  position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 5px);left:calc(env(safe-area-inset-left,0px) + 5px);
+  position:absolute;z-index:3;top:auto;bottom:calc(var(--game-stage-bottom,0px) + 5px);left:calc(var(--game-stage-left,0px) + 5px);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;
-  box-sizing:border-box;width:min(204px,calc(100% - 150px));max-width:none;
-  height:36px;margin:0;padding:3px 4px;overflow:hidden;border:1px solid #e3c69d44;border-radius:6px;background:#211a15d9;
+  box-sizing:border-box;width:min(198px,calc(var(--game-stage-width,100%) - 10px));max-width:none;
+  height:30px;margin:0;padding:2px 4px;overflow:hidden;border:1px solid #e3c69d44;border-radius:6px;background:#211a15d9;
   contain:layout paint;
  }
  #gameDialog.is-immersive[data-run-state="running"] .gamescore>div{
-  min-width:0;width:100%;height:28px;display:grid;grid-template-rows:10px 15px;align-content:center;justify-items:center;gap:1px;padding:0 3px;box-sizing:border-box;border-radius:0;background:transparent;
+  min-width:0;width:100%;height:24px;display:grid;grid-template-rows:9px 13px;align-content:center;justify-items:center;gap:1px;padding:0 3px;box-sizing:border-box;border-radius:0;background:transparent;
  }
  #gameDialog.is-immersive[data-run-state="running"] .gamescore>div+div{border-left:1px solid #c9a77644}
- #gameDialog.is-immersive[data-run-state="running"] .gamescore span{display:block;width:100%;text-align:center;line-height:10px;font-size:8px;white-space:nowrap;overflow:hidden}
- #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:15px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore span{display:block;width:100%;text-align:center;line-height:9px;font-size:8px;white-space:nowrap;overflow:hidden}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:13px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
 }
 </style>
 </head>
@@ -2286,6 +2286,7 @@ function fitImmersiveViewport(){
   const stage=immersiveViewport.querySelector('.game-stage').getBoundingClientRect(),frame=immersiveFrame.getBoundingClientRect();
   immersiveDialog.style.setProperty('--game-stage-left',Math.round(stage.left-frame.left)+'px');
   immersiveDialog.style.setProperty('--game-stage-top',Math.round(stage.top-frame.top)+'px');
+  immersiveDialog.style.setProperty('--game-stage-bottom',Math.max(0,Math.round(frame.bottom-stage.bottom))+'px');
   configureGameCanvas();draw();
  }
 }
@@ -2304,7 +2305,7 @@ function leaveImmersive(){
  if(!immersiveActive())return;
  releaseNativeGameFullscreen();
  immersiveDialog.classList.remove('is-immersive');
- for(const k of ['--game-vw','--game-vh','--game-vx','--game-vy','--game-stage-width','--game-stage-left','--game-stage-top'])immersiveDialog.style.removeProperty(k);
+ for(const k of ['--game-vw','--game-vh','--game-vx','--game-vy','--game-stage-width','--game-stage-left','--game-stage-top','--game-stage-bottom'])immersiveDialog.style.removeProperty(k);
  expandGame.setAttribute('aria-pressed','false');
  expandGame.setAttribute('aria-label','Mode plein écran');expandGame.title='Mode plein écran';
  updateImmersiveControls();
