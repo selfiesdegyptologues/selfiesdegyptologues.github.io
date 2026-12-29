@@ -1107,7 +1107,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 <style id="game-stable-landscape-hud">
-@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (hover:none){#gameDialog #gameExpand{display:none!important}}
+#gameDialog .gamecanvas:focus{outline:none}
+#gameDialog #gameRotatePrompt[hidden]{display:none!important}
+#gameDialog #gameRotatePrompt{display:flex;align-items:center;gap:8px;max-width:100%;margin:0 0 7px;padding:4px 5px 4px 8px;box-sizing:border-box;border:1px solid #c7a77b55;border-radius:8px;background:#1a1510;color:#f8e6c6}
+#gameDialog #gameRotateArt{display:block;width:88px;height:44px;flex-shrink:0;margin:0}
+#gameDialog #gameRotatePrompt p{flex:1;min-width:0;margin:0;font:400 12px/1.35 Audiowide,sans-serif}
+#gameDialog #gameRotateDismiss{flex-shrink:0;color:#e3c69d}
+@media (max-width:360px){#gameDialog #gameRotateArt{width:72px;height:36px}#gameDialog #gameRotatePrompt{gap:4px}#gameDialog #gameRotatePrompt p{font-size:11px}}
+
 @media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:900px){
  #gameDialog.is-immersive[data-run-state="running"] .gamescore{
   position:absolute;z-index:3;top:auto;bottom:calc(var(--game-stage-bottom,0px) + 5px);left:calc(var(--game-stage-left,0px) + 5px);
@@ -1123,6 +1130,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #gameDialog.is-immersive[data-run-state="running"] .gamescore span{display:block;width:100%;text-align:center;line-height:9px;font-size:8px;white-space:nowrap;overflow:hidden}
  #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:11px;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
 }
+</style>
+<style id="game-discreet-controls">
+:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice),
+#gameDialog.is-immersive #gamePlayShell[data-run-state="ended"] #scoreCardButton{
+ background:#211a1570;color:#f8e6c6;border:1px solid #c9a77644;border-radius:5px;
+ box-shadow:none;font-weight:400;text-decoration:none;
+ transition:background .15s,border-color .15s,color .15s;min-height:44px;
+}
+#gameDialog button#gameIntroEnter.cta,#gameDialog button#startGame.cta,#runnerPortraitDialog button#portraitUse.cta,
+#scoreDialog a#scoreDownload.cta,#scoreDialog button#scoreSocialNative.cta,
+#gameDialog.is-immersive #gamePlayShell[data-run-state="ended"] #scoreCardButton{
+ color:#d5ebbf;background:#1a221a88;border-color:#a1bb884f;
+}
+:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice):not(:disabled):hover,
+:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice):focus-visible{
+ background:#4a392877;border-color:#e3c69d99;color:#fff4df;
+}
+:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,button.socialchoice)[aria-pressed="true"]{
+ background:#4a392888;border-color:#e3c69d99;color:#fff4df;
+}
+:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) button.cta:disabled{opacity:.42;box-shadow:none}
+:is(#gameDialog,#runnerPortraitDialog,#scoreDialog):is(#gameDialog,#runnerPortraitDialog,#scoreDialog) :is(button.cta,a.cta,button.socialchoice):focus-visible{
+ outline:2px solid #e3c69d;outline-offset:2px;
+}
+#gameDialog #gameScreenMenu .game-menu-action{min-height:44px;color:#f8e6c6}
+#gameDialog #gameScreenMenu .game-menu-action::before{inset:5px 0;border-color:#c9a77655;background:#211a154f}
+#gameDialog #gameScreenMenu .game-menu-action:hover::before,#gameDialog #gameScreenMenu .game-menu-action:focus-visible::before{background:#e4c69c20;border-color:#c9a776aa}
+#gameDialog #gameScreenMenu .game-menu-action:active::before{background:#e4c69c30}
+#gameDialog.is-immersive #gameScreenMenu .game-menu-action{min-height:44px}
+#gameDialog :is(.game-icon-button,.close),#runnerPortraitDialog .close,#scoreDialog .close{color:#e3c69d;background:transparent;border-color:transparent;box-shadow:none}
+#gameDialog :is(.game-icon-button,.close):hover,#runnerPortraitDialog .close:hover,#scoreDialog .close:hover{background:#e3c69d18}
 </style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
@@ -1272,7 +1310,7 @@ function createTypingPlan(text,mistakes=[],emphasisEnds=new Set(),random=Math.ra
 <div class="layout"><main class="main" id="main"><div id="homeNavigation"><div class="tiny">Les stories</div><div class="storystrip" id="stories" aria-label="Stories des contributeurs"></div><nav class="tabs" id="tabs" aria-label="Questions"></nav></div><section id="feed"></section></main><aside class="aside"><div class="asidecard"><div class="tiny">Équipe ENiM · 2027</div><h2>Selfies d’égyptologues</h2><p class="muted">Trois questions. Neuf égyptologues. Des regards singuliers sur le métier, ses héritages et l’au-delà.</p><button class="cta" id="about">À propos de la publication</button><p><button class="cta" data-nav="add"><span id="asideCreateGlyph" aria-hidden="true"></span> Créer mon selfie</button></p></div><div class="asidecard"><div class="tiny">Interlude ludique</div><h2 class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</h2><p class="muted">Saute par-dessus les momies de chats et partage ton score.</p><button class="cta gamecta" data-game>▶ Jouer</button></div><div class="credits">Conception : St. Pasquali, E. Poiati Filho<br>Université de Montpellier Paul-Valéry<br>Master égyptologie · UMR 5140 ASM</div></aside></div>
 <nav class="nav" aria-label="Navigation principale"><div class="navin" id="nav"></div><footer class="site-legal-footer"><span>© 2027 · Équipe ENiM (UMR 5140 ASM)</span><button class="legal-access" data-legal>Mentions légales et crédits</button></footer></nav>
 <dialog class="dialog" id="storyDialog"><div class="dlghead"><div class="posthead" style="margin:0" id="storyHead"></div><button class="close" data-close aria-label="Fermer">×</button></div><div class="dialogcontent"><div class="storyprogress" id="progress"></div><div class="tiny" id="storyQuestion"></div><div class="storybody" id="storyBody"></div></div><div class="storycontrols"><button class="cta" id="prev">← Précédent</button><span class="muted" id="storyCount"></span><button class="cta" id="next">Suivant →</button></div></dialog>
-<dialog class="dialog game-dialog" id="gameDialog"><div id="gameImmersiveFrame"><div class="dlghead"><strong class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</strong><div class="game-header-actions"><button type="button" class="game-icon-button" id="gameImmersivePause" aria-label="Mettre en pause" title="Pause" hidden><span aria-hidden="true">Ⅱ</span></button><button type="button" class="game-icon-button" id="gameExpand" aria-label="Mode plein écran" title="Mode plein écran" aria-pressed="false" hidden><svg class="expand-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="collapse-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button><button class="close" data-close aria-label="Fermer le jeu">×</button></div></div><div class="dialogcontent"><div id="gameIntro" class="game-intro" hidden><div class="game-intro-copy"><p id="gameIntroQuote" class="game-intro-quote" aria-live="polite"></p><p id="gameIntroSource" class="game-intro-source"></p><div class="game-intro-actions"><button id="gameIntroEnter" class="cta game-intro-enter" type="button">Jouer</button></div></div></div><div id="gamePlayShell"><p class="game-rotate-hint" hidden>Tourne ton téléphone pour agrandir le terrain.</p><p class="game-instructions">Saute par-dessus les momies de chats avec <kbd>Esp.</kbd>, <kbd>↑</kbd> ou en touchant le terrain. Attrape la soucoupe OVéNI près du sommet d’un saut pour survoler les momies pendant 3 secondes. Attrape le bousier au sol pour te transformer en soleil.</p><div class="gamescore"><div><span>Score</span><strong id="score">0</strong></div><div><span>Momies</span><strong id="cleared">0</strong></div><div><span>Record</span><strong id="best">0</strong></div></div><div class="game-viewport"><div class="game-stage"><canvas id="game" class="gamecanvas" width="640" height="320" aria-label="Terrain de jeu Cat Mummy Run"></canvas><div id="gameBonusBadge" class="game-bonus-badge" hidden aria-hidden="true"><div class="game-bonus-row"><span id="gameBonusName"></span><span id="gameBonusTime"></span></div><div class="game-bonus-track"><span id="gameBonusProgress"></span></div></div><div id="gameScreenMenu" hidden role="group" aria-labelledby="gameMenuTitle">
+<dialog class="dialog game-dialog" id="gameDialog"><div id="gameImmersiveFrame"><div class="dlghead"><strong class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</strong><div class="game-header-actions"><button type="button" class="game-icon-button" id="gameImmersivePause" aria-label="Mettre en pause" title="Pause" hidden><span aria-hidden="true">Ⅱ</span></button><button type="button" class="game-icon-button" id="gameExpand" aria-label="Mode plein écran" title="Mode plein écran" aria-pressed="false" hidden><svg class="expand-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="collapse-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button><button class="close" data-close aria-label="Fermer le jeu">×</button></div></div><div class="dialogcontent"><div id="gameIntro" class="game-intro" hidden><div class="game-intro-copy"><p id="gameIntroQuote" class="game-intro-quote" aria-live="polite"></p><p id="gameIntroSource" class="game-intro-source"></p><div class="game-intro-actions"><button id="gameIntroEnter" class="cta game-intro-enter" type="button">Jouer</button></div></div></div><div id="gamePlayShell"><div id="gameRotatePrompt" hidden><canvas id="gameRotateArt" width="176" height="88" aria-hidden="true"></canvas><p role="status">Tourne ton téléphone pour jouer en plein écran.</p><button class="game-icon-button" type="button" id="gameRotateDismiss" aria-label="Fermer l’invitation">×</button></div><p class="game-rotate-hint" hidden>Tourne ton téléphone pour agrandir le terrain.</p><p class="game-instructions">Saute par-dessus les momies de chats avec <kbd>Esp.</kbd>, <kbd>↑</kbd> ou en touchant le terrain. Attrape la soucoupe OVéNI près du sommet d’un saut pour survoler les momies pendant 3 secondes. Attrape le bousier au sol pour te transformer en soleil.</p><div class="gamescore"><div><span>Score</span><strong id="score">0</strong></div><div><span>Momies</span><strong id="cleared">0</strong></div><div><span>Record</span><strong id="best">0</strong></div></div><div class="game-viewport"><div class="game-stage"><canvas id="game" class="gamecanvas" tabindex="-1" width="640" height="320" aria-label="Terrain de jeu Cat Mummy Run"></canvas><div id="gameBonusBadge" class="game-bonus-badge" hidden aria-hidden="true"><div class="game-bonus-row"><span id="gameBonusName"></span><span id="gameBonusTime"></span></div><div class="game-bonus-track"><span id="gameBonusProgress"></span></div></div><div id="gameScreenMenu" hidden role="group" aria-labelledby="gameMenuTitle">
  <h2 class="game-menu-title is-title" id="gameMenuTitle"><span id="gameMenuLogo" class="oveni-game-logo" aria-hidden="true"></span><span id="gameMenuTitleText">Cat Mummy Run</span></h2>
  <p class="game-menu-detail" id="gameMenuDetail" hidden></p>
  <div id="runnerChoice" class="game-menu-actions" role="group" aria-label="Choix obligatoire du personnage" hidden>
@@ -1811,8 +1849,8 @@ function introMarkup(raw,done=false){
  out+=esc(raw.slice(pos));
  return out.replace('piégée. La','piégée.<br><br>La')+(done?'':'<span class="game-intro-cursor">▌</span>');
 }
-function showGameplay(){clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false;$('#gameExpand').hidden=gameTouchDevice()&&!gameLandscapeQuery.matches;renderGameMenu();configureGameCanvas();draw();syncGameOrientation();scheduleImmersiveFit()}
-function hideGameplay(){const shell=$('#gamePlayShell');if(shell)shell.hidden=true;$('#gameScreenMenu').hidden=true;$('#gameExpand').hidden=true;$('#gameImmersivePause').hidden=true}
+function showGameplay(){clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false;$('#gameExpand').hidden=false;hideRotatePrompt(false);renderGameMenu();configureGameCanvas();draw();syncGameOrientation();scheduleImmersiveFit()}
+function hideGameplay(){hideRotatePrompt(false);const shell=$('#gamePlayShell');if(shell)shell.hidden=true;$('#gameScreenMenu').hidden=true;$('#gameExpand').hidden=true;$('#gameImmersivePause').hidden=true}
 function runGameIntro(){
  const intro=$('#gameIntro'),shell=$('#gamePlayShell'),quote=$('#gameIntroQuote'),source=$('#gameIntroSource'),enter=$('#gameIntroEnter');
  if(!intro||!shell||!quote||!source||!enter){showGameplay();return}
@@ -2203,6 +2241,7 @@ function finish(){
  running=false;paused=false;ended=true;const newRecord=score>record;if(newRecord){record=score;save('record',record)}
  lastRunPortrait=playerPortrait;lastRun={score,cleared,record,newRecord};save('lastRun',lastRun);
  $('#gameStatus').textContent=newRecord?'Nouveau record !':'Course terminée. Tu peux partager ton score ou rejouer.';controls();scores();draw();
+ if(!gameTouchDevice())canvas.focus({preventScroll:true});
 }
 function start(){
  if(!artReady||!runnerChosen)return;
@@ -2241,13 +2280,47 @@ const immersiveDialog=$('#gameDialog'),immersiveFrame=$('#gameImmersiveFrame'),
 let immersiveFitFrame=0,nativeGameFullscreen=false,ignoreNativeExit=false;
 const gameLandscapeQuery=matchMedia('(orientation: landscape)');
 let autoGameImmersive=false,landscapeOptOut=false,orientationFitFrame=0;
+const rotatePrompt=$('#gameRotatePrompt'),rotateArt=$('#gameRotateArt'),rotateArtCtx=rotateArt.getContext('2d');
+let rotatePromptFrame=0,rotatePromptStart=null,rotatePromptPausedRun=false;
+function animateRotatePrompt(now){
+ if(rotatePrompt.hidden){rotatePromptFrame=0;return;}
+ if(rotatePromptStart===null)rotatePromptStart=now;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const t=reduced?0:(now-rotatePromptStart)/1000;
+ const g=rotateArtCtx;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,88,44);
+ if(artReady){
+  const shift=4*Math.sin(t*1.7);
+  beetle(g,27+shift,31,t);ball(g,59+shift,23,14,t,null);
+ }
+ if(!reduced||!artReady)rotatePromptFrame=requestAnimationFrame(animateRotatePrompt);
+ else rotatePromptFrame=0;
+}
+function showRotatePrompt(){
+ if(!immersiveDialog.open||!$('#gameIntro').hidden||$('#gamePlayShell').hidden)return;
+ if(!rotatePrompt.hidden){hideRotatePrompt(true);return;}
+ rotatePromptPausedRun=running;
+ if(running)pause();
+ rotatePrompt.hidden=false;rotatePromptStart=null;
+ expandGame.setAttribute('aria-expanded','true');
+ rotatePromptFrame=requestAnimationFrame(animateRotatePrompt);
+}
+function hideRotatePrompt(resumeRun=false){
+ const wasOpen=!rotatePrompt.hidden,shouldResume=wasOpen&&resumeRun&&rotatePromptPausedRun&&paused&&immersiveDialog.open&&!document.hidden;
+ rotatePrompt.hidden=true;rotatePromptPausedRun=false;rotatePromptStart=null;
+ if(rotatePromptFrame)cancelAnimationFrame(rotatePromptFrame);rotatePromptFrame=0;
+ expandGame.setAttribute('aria-expanded','false');
+ if(shouldResume)resume();
+}
+$('#gameRotateDismiss').addEventListener('click',()=>{hideRotatePrompt(true);expandGame.focus({preventScroll:true})});
+expandGame.setAttribute('aria-controls','gameRotatePrompt');
+expandGame.setAttribute('aria-expanded','false');
 function gameTouchDevice(){
  return matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches);
 }
 function syncGameOrientation(){
  const touch=gameTouchDevice(),landscape=gameLandscapeQuery.matches;
- expandGame.hidden=!immersiveDialog.open||!$('#gameIntro').hidden||$('#gamePlayShell').hidden||(touch&&!landscape);
- if(!touch)return;
+ expandGame.hidden=!immersiveDialog.open||!$('#gameIntro').hidden||$('#gamePlayShell').hidden;
+ if(!touch){hideRotatePrompt(false);return;}
  if(!landscape){
   landscapeOptOut=false;
   if(immersiveActive())leaveImmersive();
@@ -2257,6 +2330,7 @@ function syncGameOrientation(){
  // Preserve the quotation and the portrait editor. Start the immersive game only once it is visible.
  if(!immersiveDialog.open||!$('#gameIntro').hidden||$('#gamePlayShell').hidden||$('#runnerPortraitDialog').open)return;
  if(!landscapeOptOut&&!immersiveActive())enterImmersive(true);
+ hideRotatePrompt(true);
 }
 function queueGameOrientation(){
  if(orientationFitFrame)return;
@@ -2325,7 +2399,7 @@ function enterImmersive(automatic=false){
   try{const p=immersiveFrame.requestFullscreen();p?.catch(()=>{nativeGameFullscreen=false;scheduleImmersiveFit()})}catch(e){nativeGameFullscreen=false}
  }
 }
-expandGame.addEventListener('click',()=>immersiveActive()?userExitImmersive():enterImmersive());
+expandGame.addEventListener('click',()=>immersiveActive()?userExitImmersive():gameTouchDevice()&&!gameLandscapeQuery.matches?showRotatePrompt():enterImmersive());
 $('#gameImmersivePause').addEventListener('click',pause);
 document.addEventListener('fullscreenchange',()=>{
  if(document.fullscreenElement===immersiveFrame){nativeGameFullscreen=true;if(!immersiveActive())releaseNativeGameFullscreen();else scheduleImmersiveFit()}
@@ -2341,7 +2415,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',scheduleImmer
 if(typeof ResizeObserver==='function')new ResizeObserver(scheduleImmersiveFit).observe(immersiveViewport);
 
 function openGame(skipIntro=false){
- leaveImmersive();landscapeOptOut=false;
+ hideRotatePrompt(false);leaveImmersive();landscapeOptOut=false;
  runnerChosen=false;playerPortrait=null;clearPortraitEditor();updateRunnerPortrait();
  running=paused=ended=false;cancelAnimationFrame(raf);score=y=distance=cleared=0;obstacles=[];resetBonus();
  const last=load('lastRun',null);if(last&&Number.isFinite(last.score)&&Number.isFinite(last.cleared)){lastRun=last;if(skipIntro){score=last.score;cleared=last.cleared;ended=true;runnerChosen=true;playerPortrait=lastRunPortrait;updateRunnerPortrait()}}
@@ -2350,9 +2424,9 @@ function openGame(skipIntro=false){
 $('#startGame').onclick=start;$('#jumpGame').onclick=jump;$('#pauseGame').onclick=pause;$('#gameIntroEnter').onclick=()=>{playerPortrait=null;clearPortraitEditor();updateRunnerPortrait();showGameplay();if(!paused&&!ended)$('#gameStatus').textContent=runnerChosen?'Prêt à courir ?':'Choisis ton personnage pour commencer.'};
 if(typeof window!=='undefined')window.addEventListener('resize',()=>{if($('#gameDialog').open&&!($('#gamePlayShell')?.hidden)){configureGameCanvas();draw()}});
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-$('#gameDialog').addEventListener('close',()=>{leaveImmersive();running=paused=false;cancelAnimationFrame(raf);resetBonus();clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false});
+$('#gameDialog').addEventListener('close',()=>{hideRotatePrompt(false);leaveImmersive();running=paused=false;cancelAnimationFrame(raf);resetBonus();clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
-document.addEventListener('keydown',e=>{if($('#runnerPortraitDialog').open)return;const target=e.target.tagName;if($('#gameDialog').open&&!$('#gamePlayShell').hidden&&!['INPUT','TEXTAREA','SELECT'].includes(target)&&!e.repeat){if([' ','ArrowUp'].includes(e.key)&&(running||target!=='BUTTON')){e.preventDefault();jump()}else if(e.key.toLowerCase()==='p'){e.preventDefault();running?pause():paused&&start()}}else if($('#storyDialog').open&&e.key==='ArrowRight')step(1);else if($('#storyDialog').open&&e.key==='ArrowLeft')step(-1)});
+document.addEventListener('keydown',e=>{if($('#runnerPortraitDialog').open||$('#scoreDialog').open)return;const target=e.target.tagName;if($('#gameDialog').open&&!$('#gamePlayShell').hidden&&!['INPUT','TEXTAREA','SELECT'].includes(target)&&!e.repeat){if(e.key===' '&&ended&&runnerChosen&&target!=='BUTTON'&&target!=='A'&&!e.target.isContentEditable){e.preventDefault();start()}else if([' ','ArrowUp'].includes(e.key)&&(running||target!=='BUTTON')&&!e.target.isContentEditable){e.preventDefault();jump()}else if(e.key.toLowerCase()==='p'){e.preventDefault();running?pause():paused&&start()}}else if($('#storyDialog').open&&e.key==='ArrowRight')step(1);else if($('#storyDialog').open&&e.key==='ArrowLeft')step(-1)});
 
 // Local portrait editor: adjustable oval or hand-traced alpha mask; no service, uploads or persistence.
 const portraitDialog=$('#runnerPortraitDialog'),portraitCanvas=$('#portraitEditorCanvas'),portraitCtx=portraitCanvas.getContext('2d'),
