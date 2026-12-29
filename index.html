@@ -1106,6 +1106,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #gameDialog.is-immersive[data-run-state="running"] .game-bonus-badge{top:7px}
 }
 </style>
+<style id="game-stable-landscape-hud">
+@media (orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:900px){
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore{
+  position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 5px);left:calc(env(safe-area-inset-left,0px) + 5px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;
+  box-sizing:border-box;width:min(204px,calc(100% - 150px));max-width:none;
+  height:36px;margin:0;padding:3px 4px;overflow:hidden;border:1px solid #e3c69d44;border-radius:6px;background:#211a15d9;
+  contain:layout paint;
+ }
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore>div{
+  min-width:0;width:100%;height:28px;display:grid;grid-template-rows:10px 15px;align-content:center;justify-items:center;gap:1px;padding:0 3px;box-sizing:border-box;border-radius:0;background:transparent;
+ }
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore>div+div{border-left:1px solid #c9a77644}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore span{display:block;width:100%;text-align:center;line-height:10px;font-size:8px;white-space:nowrap;overflow:hidden}
+ #gameDialog.is-immersive[data-run-state="running"] .gamescore strong{display:block;width:100%;margin:0;text-align:center;line-height:15px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
+}
+</style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
 // Shared human typing rhythm. Bursts, short hesitations, punctuation and reading pauses.
@@ -1793,7 +1810,7 @@ function introMarkup(raw,done=false){
  out+=esc(raw.slice(pos));
  return out.replace('piégée. La','piégée.<br><br>La')+(done?'':'<span class="game-intro-cursor">▌</span>');
 }
-function showGameplay(){clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false;$('#gameExpand').hidden=false;renderGameMenu();configureGameCanvas();draw();scheduleImmersiveFit()}
+function showGameplay(){clearTimeout(introTimer);introTyping=false;const intro=$('#gameIntro'),shell=$('#gamePlayShell');if(intro)intro.hidden=true;if(shell)shell.hidden=false;$('#gameExpand').hidden=false;renderGameMenu();configureGameCanvas();draw();syncGameOrientation();scheduleImmersiveFit()}
 function hideGameplay(){const shell=$('#gamePlayShell');if(shell)shell.hidden=true;$('#gameScreenMenu').hidden=true;$('#gameExpand').hidden=true;$('#gameImmersivePause').hidden=true}
 function runGameIntro(){
  const intro=$('#gameIntro'),shell=$('#gamePlayShell'),quote=$('#gameIntroQuote'),source=$('#gameIntroSource'),enter=$('#gameIntroEnter');
@@ -2221,6 +2238,32 @@ function loop(t){if(!running)return;const dt=previous?Math.min(.034,(t-previous)
 const immersiveDialog=$('#gameDialog'),immersiveFrame=$('#gameImmersiveFrame'),
       expandGame=$('#gameExpand'),immersiveViewport=immersiveDialog.querySelector('.game-viewport');
 let immersiveFitFrame=0,nativeGameFullscreen=false,ignoreNativeExit=false;
+const gameLandscapeQuery=matchMedia('(orientation: landscape)');
+let autoGameImmersive=false,landscapeOptOut=false,orientationFitFrame=0;
+function gameTouchDevice(){
+ return matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches);
+}
+function syncGameOrientation(){
+ if(!gameTouchDevice())return;
+ const landscape=gameLandscapeQuery.matches;
+ if(!landscape){
+  landscapeOptOut=false;
+  if(autoGameImmersive&&immersiveActive())leaveImmersive();
+  autoGameImmersive=false;
+  return;
+ }
+ // Preserve the quotation and the portrait editor. Start the immersive game only once it is visible.
+ if(!immersiveDialog.open||!$('#gameIntro').hidden||$('#gamePlayShell').hidden||$('#runnerPortraitDialog').open)return;
+ if(!landscapeOptOut&&!immersiveActive())enterImmersive(true);
+}
+function queueGameOrientation(){
+ if(orientationFitFrame)return;
+ orientationFitFrame=requestAnimationFrame(()=>{orientationFitFrame=0;syncGameOrientation();scheduleImmersiveFit()});
+}
+function userExitImmersive(){
+ if(gameTouchDevice()&&gameLandscapeQuery.matches)landscapeOptOut=true;
+ leaveImmersive();
+}
 function immersiveActive(){return immersiveDialog.classList.contains('is-immersive')}
 function updateImmersiveControls(){
  const state=running?'running':paused?'paused':ended?'ended':runnerChosen?'ready':'choosing';
@@ -2257,6 +2300,7 @@ function releaseNativeGameFullscreen(){
  }
 }
 function leaveImmersive(){
+ autoGameImmersive=false;
  if(!immersiveActive())return;
  releaseNativeGameFullscreen();
  immersiveDialog.classList.remove('is-immersive');
@@ -2266,31 +2310,35 @@ function leaveImmersive(){
  updateImmersiveControls();
  if(immersiveDialog.open&&!$('#gamePlayShell').hidden)requestAnimationFrame(()=>{configureGameCanvas();draw()});
 }
-function enterImmersive(){
+function enterImmersive(automatic=false){
  if(!immersiveDialog.open||!$('#gameIntro').hidden||immersiveActive())return;
+ autoGameImmersive=automatic;
+ if(!automatic)landscapeOptOut=false;
  immersiveDialog.classList.add('is-immersive');
  expandGame.setAttribute('aria-pressed','true');expandGame.setAttribute('aria-label','Quitter le plein écran');expandGame.title='Quitter le plein écran';
  updateImmersiveControls();fitImmersiveViewport();
  // Keep the iPhone/iPad on the CSS path: native fullscreen can close nested dialogs.
- if(!matchMedia('(pointer:coarse)').matches&&document.fullscreenEnabled&&typeof immersiveFrame.requestFullscreen==='function'){
+ if(!automatic&&!gameTouchDevice()&&document.fullscreenEnabled&&typeof immersiveFrame.requestFullscreen==='function'){
   try{const p=immersiveFrame.requestFullscreen();p?.catch(()=>{nativeGameFullscreen=false;scheduleImmersiveFit()})}catch(e){nativeGameFullscreen=false}
  }
 }
-expandGame.addEventListener('click',()=>immersiveActive()?leaveImmersive():enterImmersive());
+expandGame.addEventListener('click',()=>immersiveActive()?userExitImmersive():enterImmersive());
 $('#gameImmersivePause').addEventListener('click',pause);
 document.addEventListener('fullscreenchange',()=>{
  if(document.fullscreenElement===immersiveFrame){nativeGameFullscreen=true;if(!immersiveActive())releaseNativeGameFullscreen();else scheduleImmersiveFit()}
  else if(ignoreNativeExit){ignoreNativeExit=false;nativeGameFullscreen=false;scheduleImmersiveFit()}
  else if(nativeGameFullscreen){nativeGameFullscreen=false;leaveImmersive()}
 });
-immersiveDialog.addEventListener('cancel',e=>{if(immersiveActive()){e.preventDefault();leaveImmersive()}});
-window.addEventListener('resize',scheduleImmersiveFit);
-window.addEventListener('orientationchange',scheduleImmersiveFit);
+immersiveDialog.addEventListener('cancel',e=>{if(immersiveActive()){e.preventDefault();userExitImmersive()}});
+window.addEventListener('resize',queueGameOrientation);
+window.addEventListener('orientationchange',queueGameOrientation);
+if(typeof gameLandscapeQuery.addEventListener==='function')gameLandscapeQuery.addEventListener('change',queueGameOrientation);
+else if(typeof gameLandscapeQuery.addListener==='function')gameLandscapeQuery.addListener(queueGameOrientation);
 if(window.visualViewport){visualViewport.addEventListener('resize',scheduleImmersiveFit);visualViewport.addEventListener('scroll',scheduleImmersiveFit)}
 if(typeof ResizeObserver==='function')new ResizeObserver(scheduleImmersiveFit).observe(immersiveViewport);
 
 function openGame(skipIntro=false){
- leaveImmersive();
+ leaveImmersive();landscapeOptOut=false;
  runnerChosen=false;playerPortrait=null;clearPortraitEditor();updateRunnerPortrait();
  running=paused=ended=false;cancelAnimationFrame(raf);score=y=distance=cleared=0;obstacles=[];resetBonus();
  const last=load('lastRun',null);if(last&&Number.isFinite(last.score)&&Number.isFinite(last.cleared)){lastRun=last;if(skipIntro){score=last.score;cleared=last.cleared;ended=true;runnerChosen=true;playerPortrait=lastRunPortrait;updateRunnerPortrait()}}
@@ -2489,7 +2537,7 @@ $('#runnerReset').onclick=()=>useDefaultRunner(false);
 $('#runnerReplaySelfie').onclick=()=>{if(ended&&playerPortrait&&!running&&!paused)start()};
 $('#runnerReplayDefault').onclick=()=>{if(ended&&playerPortrait&&!running&&!paused)useDefaultRunner(true)};
 $('#portraitUse').onclick=()=>{if(!portraitCandidate)return;playerPortrait=portraitCandidate;runnerChosen=true;portraitDialog.close();updateRunnerPortrait();controls();if(!$('#gameIntro').hidden)showGameplay();$('#gameStatus').textContent='Ton personnage est prêt !';draw()};
-portraitDialog.addEventListener('close',()=>{stopPortraitCamera();portraitTicket++;portraitStroke=null;portraitDrag=null});
+portraitDialog.addEventListener('close',()=>{stopPortraitCamera();portraitTicket++;portraitStroke=null;portraitDrag=null;queueGameOrientation()});
 
 // Score card generator. The player portrait never leaves the device unless explicitly shared.
 const scoreDialog=$('#scoreDialog'),scorePhoto=$('#scorePhoto');let scorePortrait=null,scoreURL='',scoreFile=null,scoreSerial=0,portraitSerial=0,scoreSnapshot=null;
