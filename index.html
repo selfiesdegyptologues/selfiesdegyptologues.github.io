@@ -1666,7 +1666,9 @@ function runGameIntro(){
   quote.innerHTML=introMarkup(typed.join(''));
   const cursor=quote.querySelector('.game-intro-cursor');
   if(cursor&&cursor.getBoundingClientRect().bottom>window.innerHeight-80)cursor.scrollIntoView({block:'nearest'});
-  introTimer=setTimeout(step,Math.round(event.delay*(event.delay>=600?0.93:0.87)));
+  // Preserve the original keystroke rhythm; shorten only deliberate reading pauses.
+  const pauseFactor=event.op==='type'?(event.emphasis||/[.!?]/.test(event.char)?0.60:/[;:,]/.test(event.char)?0.75:1):1;
+  introTimer=setTimeout(step,Math.round(event.delay*pauseFactor));
  }
  quote.innerHTML=introMarkup('');
  introTimer=setTimeout(step,400);
