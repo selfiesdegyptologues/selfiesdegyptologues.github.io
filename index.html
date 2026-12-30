@@ -1154,6 +1154,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 /* Leave the existing mobile landscape HUD and its sizing intact. */
 </style>
+<style id="game-bonus-score-layout">
+/* Keep a permanent space on the right, but only draw the active bonus. */
+#gameDialog:not(.bonus-stage-mode) .gamescore,
+#gameDialog.is-immersive:not(.bonus-stage-mode) .gamescore{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(84px,1fr);align-items:stretch;
+}
+#gameDialog #gameBonusSlot{
+ display:block;position:relative;min-width:0;min-height:0;padding:0;border:0;background:transparent;
+}
+#gameDialog #gameBonusSlot .game-bonus-badge{
+ position:absolute;inset:0;box-sizing:border-box;min-width:0;width:100%;height:100%;
+ display:flex;flex-direction:column;justify-content:center;padding:3px 8px;
+ border:1px solid #38312d;border-radius:8px;background:#1a1819;
+}
+#gameDialog #gameBonusSlot .game-bonus-row{gap:4px;line-height:1.2}
+#gameDialog #gameBonusSlot #gameBonusName{color:var(--bonus-color);font:400 12px/1.2 Audiowide,sans-serif}
+#gameDialog #gameBonusSlot #gameBonusTime{font:400 15px/1.2 Audiowide,sans-serif;color:#f8e6c6;flex:none;min-width:2.1em;text-align:right}
+#gameDialog #gameBonusSlot .game-bonus-track{
+ position:absolute;left:8px;right:8px;bottom:2px;height:2px;margin:0;
+}
+#gameDialog.is-immersive #gameBonusSlot .game-bonus-badge{border-color:transparent;background:transparent}
+@media (max-width:540px){
+ #gameDialog #gameBonusSlot .game-bonus-badge{padding:3px 4px}
+ #gameDialog #gameBonusSlot .game-bonus-row{flex-direction:column;justify-content:center;align-items:center;gap:0}
+ #gameDialog #gameBonusSlot #gameBonusName{font-size:10px}
+ #gameDialog #gameBonusSlot #gameBonusTime{font-size:12px;text-align:center}
+ #gameDialog #gameBonusSlot .game-bonus-track{left:6px;right:6px;bottom:2px}
+}
+/* In mobile landscape full screen the score stays on the ground, left;
+   the active bonus occupies a matching small, fixed panel on the right. */
+#gameDialog.bonus-stage-mode #gameBonusSlot{display:none!important}
+#gameDialog.is-immersive.bonus-stage-mode .game-stage .game-bonus-badge{
+ position:absolute;top:auto;bottom:5px;right:5px;z-index:3;
+ width:100px;min-width:0;height:24px;padding:2px 6px;
+ border:0;border-radius:4px;background:#211a1570;
+ color:#f8e6c6;font:400 10px/11px Audiowide,sans-serif;pointer-events:none;
+}
+#gameDialog.bonus-stage-mode .game-bonus-row{gap:4px;height:15px;align-items:center}
+#gameDialog.bonus-stage-mode #gameBonusName{color:var(--bonus-color);font-size:9px}
+#gameDialog.bonus-stage-mode #gameBonusTime{font-size:10px;min-width:2.1em;text-align:right}
+#gameDialog.bonus-stage-mode .game-bonus-track{height:2px;margin:1px 0 0}
+</style>
 </head>
 <body><main class="welcome-screen" id="welcome" aria-label="Épigraphe"><div class="welcome-inner"><blockquote class="welcome-quote ep-waiting"><p><em>Mais le néolibéralisme n’est pas qu’une vision du monde, car il</em> <em>possède une dimension performative. Il fait de l’individualisme</em> <em>un modèle anthropologique, l’habitus de notre temps :</em><strong><em> le</em> <em>monde se regarde aujourd’hui sur l’écran d’un smartphone</em> <em>qui le transforme en selfie</em></strong><em>. Si l’on considère cet habitus</em> <em>comme une forme de vie, un cadre social qui s’impose à nous</em> <em>et définit l’horizon de nos existences,</em><strong><em> cela explique le nouveau</em> <em>besoin d’écrire l’histoire comme un récit du moi dans le</em> <em>présent</em></strong><em> et l’engouement du public pour les ouvrages d’histoire</em> <em>écrits à la première personne, un modèle narratif dans lequel</em> <em>chacun peut se reconnaître.</em></p><p>Enzo Traverso,<em> Passés singuliers. Le « je » dans l’écriture de l’histoire</em>, Montréal, Lux, 2020</p></blockquote><div class="welcome-actions"><button class="welcome-enter" id="enterSite" type="button">Accéder au site</button></div></div></main><script>
 // Shared human typing rhythm. Bursts, short hesitations, punctuation and reading pauses.
@@ -1302,7 +1344,7 @@ function createTypingPlan(text,mistakes=[],emphasisEnds=new Set(),random=Math.ra
 <div class="layout"><main class="main" id="main"><div id="homeNavigation"><div class="tiny">Les stories</div><div class="storystrip" id="stories" aria-label="Stories des contributeurs"></div><nav class="tabs" id="tabs" aria-label="Questions"></nav></div><section id="feed"></section></main><aside class="aside"><div class="asidecard"><div class="tiny">Équipe ENiM · 2027</div><h2>Selfies d’égyptologues</h2><p class="muted">Trois questions. Neuf égyptologues. Des regards singuliers sur le métier, ses héritages et l’au-delà.</p><button class="cta" id="about">À propos de la publication</button><p><button class="cta" data-nav="add"><span id="asideCreateGlyph" aria-hidden="true"></span> Créer mon selfie</button></p></div><div class="asidecard"><div class="tiny">Interlude ludique</div><h2 class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</h2><p class="muted">Saute par-dessus les momies de chats et partage ton score.</p><button class="cta gamecta" data-game>▶ Jouer</button></div><div class="credits">Conception : St. Pasquali, E. Poiati Filho<br>Université de Montpellier Paul-Valéry<br>Master égyptologie · UMR 5140 ASM</div></aside></div>
 <nav class="nav" aria-label="Navigation principale"><div class="navin" id="nav"></div><footer class="site-legal-footer"><span>© 2027 · Équipe ENiM (UMR 5140 ASM)</span><button class="legal-access" data-legal>Mentions légales et crédits</button></footer></nav>
 <dialog class="dialog" id="storyDialog"><div class="dlghead"><div class="posthead" style="margin:0" id="storyHead"></div><button class="close" data-close aria-label="Fermer">×</button></div><div class="dialogcontent"><div class="storyprogress" id="progress"></div><div class="tiny" id="storyQuestion"></div><div class="storybody" id="storyBody"></div></div><div class="storycontrols"><button class="cta" id="prev">← Précédent</button><span class="muted" id="storyCount"></span><button class="cta" id="next">Suivant →</button></div></dialog>
-<dialog class="dialog game-dialog" id="gameDialog"><div id="gameImmersiveFrame"><div class="dlghead"><strong class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</strong><div class="game-header-actions"><button type="button" class="game-icon-button" id="gameImmersivePause" aria-label="Mettre en pause" title="Pause" hidden><span aria-hidden="true">Ⅱ</span></button><button type="button" class="game-icon-button" id="gameExpand" aria-label="Mode plein écran" title="Mode plein écran" aria-pressed="false" hidden><svg class="expand-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="collapse-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button><button class="close" data-close aria-label="Fermer le jeu">×</button></div></div><div class="dialogcontent"><div id="gameIntro" class="game-intro" hidden><div class="game-intro-copy"><p id="gameIntroQuote" class="game-intro-quote" aria-live="polite"></p><p id="gameIntroSource" class="game-intro-source"></p><div class="game-intro-actions"><button id="gameIntroEnter" class="cta game-intro-enter" type="button">Jouer</button></div></div></div><div id="gamePlayShell"><div id="gameRotatePrompt" hidden><canvas id="gameRotateArt" width="176" height="88" aria-hidden="true"></canvas><p role="status">Tourne ton téléphone pour jouer en plein écran.</p><button class="game-icon-button" type="button" id="gameRotateDismiss" aria-label="Fermer l’invitation">×</button></div><p class="game-rotate-hint" hidden>Tourne ton téléphone pour agrandir le terrain.</p><p class="game-instructions">Saute par-dessus les momies de chats avec <kbd>Esp.</kbd>, <kbd>↑</kbd> ou en touchant le terrain. Attrape la soucoupe OVéNI près du sommet d’un saut pour survoler les momies pendant 3 secondes. Attrape le bousier au sol pour te transformer en soleil.</p><div class="gamescore"><div><span>Score</span><strong id="score">0</strong></div><div><span>Momies</span><strong id="cleared">0</strong></div><div><span>Record</span><strong id="best">0</strong></div></div><div class="game-viewport"><div class="game-stage"><canvas id="game" class="gamecanvas" tabindex="-1" width="640" height="320" aria-label="Terrain de jeu Cat Mummy Run"></canvas><div id="gameBonusBadge" class="game-bonus-badge" hidden aria-hidden="true"><div class="game-bonus-row"><span id="gameBonusName"></span><span id="gameBonusTime"></span></div><div class="game-bonus-track"><span id="gameBonusProgress"></span></div></div><div id="gameScreenMenu" hidden role="group" aria-labelledby="gameMenuTitle">
+<dialog class="dialog game-dialog" id="gameDialog"><div id="gameImmersiveFrame"><div class="dlghead"><strong class="game-title"><span class="oveni-game-logo" aria-hidden="true"></span>Cat Mummy Run</strong><div class="game-header-actions"><button type="button" class="game-icon-button" id="gameImmersivePause" aria-label="Mettre en pause" title="Pause" hidden><span aria-hidden="true">Ⅱ</span></button><button type="button" class="game-icon-button" id="gameExpand" aria-label="Mode plein écran" title="Mode plein écran" aria-pressed="false" hidden><svg class="expand-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="collapse-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button><button class="close" data-close aria-label="Fermer le jeu">×</button></div></div><div class="dialogcontent"><div id="gameIntro" class="game-intro" hidden><div class="game-intro-copy"><p id="gameIntroQuote" class="game-intro-quote" aria-live="polite"></p><p id="gameIntroSource" class="game-intro-source"></p><div class="game-intro-actions"><button id="gameIntroEnter" class="cta game-intro-enter" type="button">Jouer</button></div></div></div><div id="gamePlayShell"><div id="gameRotatePrompt" hidden><canvas id="gameRotateArt" width="176" height="88" aria-hidden="true"></canvas><p role="status">Tourne ton téléphone pour jouer en plein écran.</p><button class="game-icon-button" type="button" id="gameRotateDismiss" aria-label="Fermer l’invitation">×</button></div><p class="game-rotate-hint" hidden>Tourne ton téléphone pour agrandir le terrain.</p><p class="game-instructions">Saute par-dessus les momies de chats avec <kbd>Esp.</kbd>, <kbd>↑</kbd> ou en touchant le terrain. Attrape la soucoupe OVéNI près du sommet d’un saut pour survoler les momies pendant 3 secondes. Attrape le bousier au sol pour te transformer en soleil.</p><div class="gamescore"><div><span>Score</span><strong id="score">0</strong></div><div><span>Momies</span><strong id="cleared">0</strong></div><div><span>Record</span><strong id="best">0</strong></div><div id="gameBonusSlot"></div></div><div class="game-viewport"><div class="game-stage"><canvas id="game" class="gamecanvas" tabindex="-1" width="640" height="320" aria-label="Terrain de jeu Cat Mummy Run"></canvas><div id="gameBonusBadge" class="game-bonus-badge" hidden aria-hidden="true"><div class="game-bonus-row"><span id="gameBonusName"></span><span id="gameBonusTime"></span></div><div class="game-bonus-track"><span id="gameBonusProgress"></span></div></div><div id="gameScreenMenu" hidden role="group" aria-labelledby="gameMenuTitle">
  <h2 class="game-menu-title is-title" id="gameMenuTitle"><span id="gameMenuLogo" class="oveni-game-logo" aria-hidden="true"></span><span id="gameMenuTitleText">Cat Mummy Run</span></h2>
  <p class="game-menu-detail" id="gameMenuDetail" hidden></p>
  <div id="runnerChoice" class="game-menu-actions" role="group" aria-label="Choix obligatoire du personnage" hidden>
@@ -2697,4 +2739,19 @@ $('#enterSite').addEventListener('click',enterSite);
 
 
 render();
+</script><script>
+(()=> {
+ const dialog=document.getElementById('gameDialog'),badge=document.getElementById('gameBonusBadge');
+ const slot=document.getElementById('gameBonusSlot'),stage=badge.parentElement,menu=document.getElementById('gameScreenMenu');
+ const landscape=matchMedia('(orientation:landscape) and (pointer:coarse), (orientation:landscape) and (max-width:900px)');
+ function placeBonus(){
+  const onGround=landscape.matches&&dialog.classList.contains('is-immersive')&&dialog.dataset.runState==='running';
+  if(dialog.classList.contains('bonus-stage-mode')!==onGround)dialog.classList.toggle('bonus-stage-mode',onGround);
+  if(onGround){if(badge.parentElement!==stage)stage.insertBefore(badge,menu)}
+  else if(badge.parentElement!==slot)slot.appendChild(badge);
+ }
+ placeBonus();
+ if(landscape.addEventListener)landscape.addEventListener('change',placeBonus);else landscape.addListener(placeBonus);
+ new MutationObserver(placeBonus).observe(dialog,{attributes:true,attributeFilter:['class','data-run-state']});
+})();
 </script></body></html>
